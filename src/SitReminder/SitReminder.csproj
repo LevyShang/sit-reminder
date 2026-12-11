@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- 本机离线还原：锁定本地 NuGet 缓存中已有的 Windows SDK 投影包版本 -->
+    <WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
+
+    <AssemblyName>久坐提醒</AssemblyName>
+    <RootNamespace>SitReminder</RootNamespace>
+    <Product>久坐提醒</Product>
+    <AssemblyTitle>久坐提醒</AssemblyTitle>
+    <Company>SitReminder</Company>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- 本机离线：SDK 8.0.319 默认要 8.0.22 的运行时包，而本机 NuGet 缓存里只有 8.0.34。
+       在 ProcessFrameworkReferences 之前把 KnownFrameworkReference 的运行时版本改成缓存里已有的 8.0.34，
+       这样 self-contained / 单文件发布也能完全离线完成。 -->
+  <Target Name="PreferCachedRuntimePacks" BeforeTargets="ProcessFrameworkReferences"
+          Condition="'$(RuntimeIdentifier)' != ''">
+    <ItemGroup>
+      <KnownFrameworkReference Update="Microsoft.NETCore.App" Condition="'%(TargetFramework)' == 'net8.0'"
+                               DefaultRuntimeFrameworkVersion="8.0.34" LatestRuntimeFrameworkVersion="8.0.34" />
+      <KnownFrameworkReference Update="Microsoft.WindowsDesktop.App" Condition="'%(TargetFramework)' == 'net8.0'"
+                               DefaultRuntimeFrameworkVersion="8.0.34" LatestRuntimeFrameworkVersion="8.0.34" />
+    </ItemGroup>
+  </Target>
+
+</Project>

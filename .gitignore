@@ -1,0 +1,25 @@
+# 构建产物
+dist/
+bin/
+obj/
+
+# 本地缓存 / 离线包（每台机器不一样，不入库）
+.nuget-offline/
+.dotnet-home/
+.dotnet_home/
+
+# IDE / 编辑器
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# 临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.config-backup.json
+.gh.py
+.gh-test.py
