@@ -20,7 +20,7 @@
 
 ## 快速开始
 
-1. 从 [Releases](https://github.com/LevyShang/sit-reminder/releases/latest) 下载 `久坐提醒.exe`（或者自己 `.\build.ps1` 构建），放到任意目录双击。
+1. 从 [Releases](https://github.com/LevyShang/sit-reminder/releases/latest) 下载 `SitReminder.exe`（想改名叫 `久坐提醒.exe` 也可以，不影响使用），放到任意目录双击；或者自己 `.\build.ps1` 构建。
 2. 第一次运行会：
    - 弹一条「久坐提醒已在后台运行」的通知；
    - 自动开启开机自启；
